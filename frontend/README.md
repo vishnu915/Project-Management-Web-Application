@@ -1,4 +1,4 @@
-# Proxima: Project Management Web Application
+# ADC: Project Management Web Application
 
 Proxima is a project management application built using the MERN stack. The application allows users to create, update, and delete their own projects with ease. Proxima is designed with high-level security in mind, featuring strong JWT authentication and front-end route protection to ensure the safety and privacy of user data.
 
@@ -22,59 +22,3 @@ Proxima is built using the MERN stack, featuring the following powerful tools:
 - **Node.js:** A powerful and popular server-side JavaScript runtime environment.
 - **Tailwind CSS:** A highly customizable CSS framework, designed to make building sleek and intuitive user interfaces a breeze.
 
-## Installation
-
-To install Proxima, Follow the simple steps below:
-
-> **Note**
-> **You must have Node.js and MongoDB installed on your system!**
-1. Clone the `client` repository using
-
-```
- git clone https://github.com/masudranashawon/proxima-client.git`
-```
-
-2. Clone the `server` repository using
-
-```
-git clone https://github.com/masudranashawon/proxima-server.git
-```
-
-3. Install the required dependencies in both the `client` and `server` directories by running
-
-```
-npm install
-```
-
-**Or**
-
-```
-npm i
-```
-
-4. Create a `.env` file in the root directory of `server` and add the following variables:
-
-- `MONGO_URI`: the MongoDB connection string
-- `SECRET`: a secret string for JWT authentication
-
-5. Create a `.env` file in the root directory of `client` and add the following variable:
-   - `REACT_APP_BASE_URL`: for example `http://localhost:5000`
-6. Start the backend `server` by running
-
-```
-npm start
-```
-
-7. Start the `frontend` by running
-
-```
-npm start
-```
-
-## Links
-
-- [Live Demo](https://proxima-application.netlify.app)
-- [Front-End Repository](https://github.com/masudranashawon/proxima-client)
-- [Back-End Repository](https://github.com/masudranashawon/proxima-server)
-
-## Thanks for visiting this repository!

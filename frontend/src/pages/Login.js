@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useLogin } from "../hooks/useLogin";
-// import { useServerStatus } from "../hooks/useServerStatus";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -10,13 +9,6 @@ const Login = () => {
   const [isLoading, setIsLoading] = useState(false);
 
   const { login, error, loading } = useLogin();
-  // const {
-  //   status,
-  //   error: serverError,
-  //   isChecking,
-  //   initialCheckDone,
-  //   checkServerStatus,
-  // } = useServerStatus();
 
   const checkServerStatus = async () => {
     try {
@@ -55,11 +47,14 @@ const Login = () => {
       onSubmit={handleLogin}
       className="login-form flex flex-col gap-5 py-20 max-w-sm mx-auto"
     >
-      <h2 className="text-4xl font-semibold text-sky-400 mb-5">Log in</h2>
+      {/* Title */}
+      <h2 className="text-4xl font-semibold text-pink-500 mb-5">Log in</h2>
+
+      {/* Email */}
       <div className="form-ctrl flex flex-col gap-2">
         <label
           htmlFor="email"
-          className="cursor-pointer hover:text-sky-400 duration-300"
+          className="cursor-pointer hover:text-pink-400 duration-300"
         >
           Email address
         </label>
@@ -69,13 +64,15 @@ const Login = () => {
           type="email"
           id="email"
           placeholder="e.g jhon@gmail.com"
-          className="py-3 px-5 rounded-md bg-transparent border border-slate-500 outline-none focus:border-sky-400 duration-300"
+          className="py-3 px-5 rounded-md bg-transparent border border-slate-500 outline-none focus:border-pink-500 duration-300"
         />
       </div>
+
+      {/* Password */}
       <div className="form-ctrl flex flex-col gap-2">
         <label
           htmlFor="password"
-          className="cursor-pointer hover:text-sky-400 duration-300"
+          className="cursor-pointer hover:text-pink-400 duration-300"
         >
           Password
         </label>
@@ -85,17 +82,20 @@ const Login = () => {
           type="password"
           id="password"
           placeholder="Enter your password"
-          className="py-3 px-5 rounded-md bg-transparent border border-slate-500 outline-none focus:border-sky-400 duration-300"
+          className="py-3 px-5 rounded-md bg-transparent border border-slate-500 outline-none focus:border-pink-500 duration-300"
         />
       </div>
+
+      {/* Button */}
       <button
         disabled={loading || isLoading}
         type="submit"
-        className="bg-sky-400 py-3 text-slate-900 rounded-md mt-3 hover:bg-sky-500 duration-300"
+        className="bg-pink-500 py-3 text-white rounded-md mt-3 hover:bg-pink-600 duration-300"
       >
         Log in
       </button>
 
+      {/* Error Messages */}
       {error && (
         <p className="bg-rose-500/20 rounded-lg p-5 text-rose-500 border border-rose-500">
           {error}
@@ -108,14 +108,14 @@ const Login = () => {
         </p>
       )}
 
-      {isLoading === true ||
-        (serverReady === false && (
-          <div className="bg-rose-500/20 rounded-lg p-5 text-rose-500 border border-rose-500">
-            <h1>Please wait, the server is waking up...</h1>
-            <p>This may take up to 30 seconds for the first request.</p>
-            {isLoading && <p>Checking server status...</p>}
-          </div>
-        ))}
+      {/* Server waking up box */}
+      {(isLoading === true || serverReady === false) && (
+        <div className="bg-rose-500/20 rounded-lg p-5 text-rose-500 border border-rose-500">
+          <h1>Please wait, the server is waking up...</h1>
+          <p>This may take up to 30 seconds for the first request.</p>
+          {isLoading && <p>Checking server status...</p>}
+        </div>
+      )}
     </form>
   );
 };

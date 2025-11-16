@@ -164,7 +164,7 @@ const ProjectForm = ({ project, setIsModalOpen, setIsOverlayOpen }) => {
           htmlFor={`${project ? "update-" : ""}budget`}
           className='cursor-pointer hover:text-sky-400 duration-300'
         >
-          Budget (in USD)
+          Budget (₹)
         </label>
         <input
           value={budget}
